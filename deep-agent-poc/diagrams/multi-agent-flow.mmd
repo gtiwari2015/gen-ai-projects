@@ -1,0 +1,16 @@
+flowchart TD
+    U[Customer support ticket] --> O[Orchestrator Agent]
+
+    O --> T[Shared tools\ncustomer lookup, order snapshot, refund estimator, shipping suggestion]
+    O --> P[Policy Specialist]
+    O --> L[Logistics Specialist]
+
+    P --> MP[(policy-specialist memory)]
+    L --> ML[(logistics-specialist memory)]
+    O --> MO[(orchestrator memory)]
+
+    P --> D[Decision merge inside Orchestrator]
+    L --> D
+    D --> C[Customer Comms Specialist]
+    C --> MC[(customer-comms-specialist memory)]
+    C --> R[Final customer-facing resolution]

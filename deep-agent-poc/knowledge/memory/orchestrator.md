@@ -1,0 +1,3 @@
+# Orchestrator Memory
+- [2026-04-28 05:28:25 UTC] Denied full refund for change of mind after 23 days for standard tier customer CUST-1002 on order ORD-9002 as it exceeds return window. Recommended partial refund and goodwill gesture to maintain satisfaction.
+- [2026-04-28 05:34:17 UTC] Customer CUST-1002 requested full refund after 23 days due to change of mind. Policy allows only partial refund (75%) beyond 14-day full refund window. Logistics confirmed delivery and return window expired. Offered partial refund $96.75, prepaid return label, or store credit/exchange options to maintain satisfaction.

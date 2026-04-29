@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor Customer
+    participant O as Orchestrator Agent
+    participant T as Shared Tools
+    participant P as Policy Specialist
+    participant L as Logistics Specialist
+    participant C as Customer Comms Specialist
+    participant M as Specialist Memory Files
+
+    Customer->>O: Submit support ticket
+    O->>T: Lookup customer and order facts
+    T-->>O: Structured ticket context
+
+    par Specialist analysis
+        O->>P: Request policy decision
+        P->>T: Run refund/compensation checks
+        T-->>P: Policy-relevant facts
+        P->>M: Save policy memory note
+        M-->>P: Note persisted
+        P-->>O: Policy recommendation
+    and Specialist analysis
+        O->>L: Request fulfillment remedy
+        L->>T: Run shipping resolution checks
+        T-->>L: Fulfillment facts
+        L->>M: Save logistics memory note
+        M-->>L: Note persisted
+        L-->>O: Logistics recommendation
+    end
+
+    O->>M: Save orchestrator memory note
+    O->>C: Draft customer-safe response
+    C->>M: Save communication memory note
+    C-->>O: Customer-facing message
+    O-->>Customer: Final resolution
